@@ -90,30 +90,55 @@ Acesse `http://127.0.0.1:8000` no navegador.
 
 ## Comandos Importantes
 
-- **Rodar o servidor**
-php artisan serve
+- **Rodar o servidor:**
+   ```bash
+   php artisan serve
+   ```
 
 - **Criar banco**
-php artisan migrate
+   ```bash
+   php artisan migrate
+   ```
 
 - **Recriar as tabelas do banco**
-php artisan migrate:fresh
+   ```bash
+   php artisan migrate:fresh
+   ```
 
 - **Adicionar uma nova coluna a tabela desejada**
-php artisan make:migration add_nome_coluna_to_users_table --table=nome_tabela
-- **Ex real**
-php artisan make:migration add_is_admin_to_users_table --table=users
+   ```bash
+   php artisan make:migration add_nome_coluna_to_users_table --table=nome_tabela
+   
+   # Ex real
+   php artisan make:migration add_is_admin_to_users_table --table=users
+   ```
 
 - **Limpe o cache de configuração do arquivo config/app.php para aplicar a mudança imediatamente**
-php artisan config:clear
+   ```bash
+   php artisan config:clear
+   ```
 
 - **Baixar pacote de tradução para português brasileiro**
-composer require laravel-lang/common --dev
+   ```bash
+   composer require laravel-lang/common --dev
+   ```
+
 - **Adicionar o pacote ao projeto**
-php artisan lang:add pt_BR
+   ```bash
+   php artisan lang:add pt_BR
+   ```
 
 - **Para puxar o arquivo da paginação e poder fazer modificações**
-php artisan vendor:publish --tag=laravel-pagination
+   ```bash
+   php artisan vendor:publish --tag=laravel-pagination
+   ```
 
 - **Comando para registrar os dados de login na tabela users**
-php artisan db:seed
+   ```bash
+   php artisan db:seed
+   ```
+
+
+
+
+
