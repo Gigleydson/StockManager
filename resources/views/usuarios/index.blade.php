@@ -44,6 +44,18 @@
             </div>
         @endif
 
+        <!-- Barra de Busca -->
+        <form action="{{ route('usuarios.index') }}" method="GET" class="search-bar">
+            <input type="text" name="busca" class="search-input" placeholder="Buscar usuário pelo nome" 
+                value="{{ request('busca') }}">
+
+            <button type="submit" class="btn-search">Buscar</button>
+            
+            @if (request('busca'))
+                <a href="{{ route('usuarios.index') }}" class="btn-clear">Limpar</a>
+            @endif
+        </form>
+
         <div class="table-card">
             <table>
                 <thead>
@@ -106,6 +118,12 @@
                 </tbody>
             </table>
         </div>
+
+        <!-- Paginação -->
+        <div class="pagination-wrapper">
+           {{ $usuarios->onEachSide(0)->links() }}
+        </div>
+
     </main>
 
 </body>

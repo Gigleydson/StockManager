@@ -46,7 +46,7 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="password">Senha Inicial</label>
+                    <label for="password">Senha</label>
                     <input type="password" id="password" name="password" class="form-control" placeholder="Mínimo 8 caracteres">
                 </div>
 

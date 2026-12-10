@@ -10,9 +10,16 @@ use Illuminate\Validation\Rule;
 
 class UserController extends Controller
 {
-    public function index() {
-        $usuarios = User::orderBy('id', 'desc')->get();
+    public function index(Request $request) {
+        $busca = $request->input('busca');
 
+        $usuarios = User::when($busca, function ($query, $nameBusca) {
+            return $query->where('name', 'LIKE' , "%{$nameBusca}%");
+        })
+        ->orderBy('id', 'desc')
+        ->paginate(5)
+        ->withQueryString();
+        
         return view('usuarios.index', compact('usuarios'));
     }
 
