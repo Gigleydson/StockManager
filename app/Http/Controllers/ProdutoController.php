@@ -40,9 +40,9 @@ class ProdutoController extends Controller
         }
 
         $dadosValidados = $request->validate([
-            'nome'    => 'required|string|min:3|max:150',
-            'preco'   => 'required|numeric|min:0.01',
-            'estoque' => 'required|integer|min:0',
+            'nome'    => ['required', 'string', 'min:3', 'max:150'],
+            'preco'   => ['required', 'numeric', 'min:0.01'],
+            'estoque' => ['required', 'integer', 'min:0']
         ],
         [
             'nome.required'    => 'Informe o nome do produto.',
@@ -72,9 +72,9 @@ class ProdutoController extends Controller
         }
 
         $dadosValidados = $request->validate([
-            'nome' => 'required|string|min:3|max:150',
-            'preco' => 'required|numeric|min:0.01',
-            'estoque' => 'required|integer|min:0',
+            'nome' => ['required', 'string', 'min:3', 'max:150'],
+            'preco' => ['required', 'numeric', 'min:0.01'],
+            'estoque' => ['required', 'integer', 'min:0'],
         ],
         [
             'nome.required' => 'Informe o nome do produto.',

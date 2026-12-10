@@ -83,8 +83,15 @@
         @apply text-white font-semibold;
     }
 
+    .btn-user { 
+        @apply bg-slate-800 hover:bg-indigo-600 text-indigo-300 hover:text-white text-xs 
+        font-semibold px-3 py-1.5 rounded-lg border border-slate-700 hover:border-indigo-500 
+        no-underline transition-colors inline-block;
+    }
+
     .btn-logout {
-        @apply bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white border border-rose-500/30 text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors cursor-pointer;
+        @apply bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white border border-rose-500/30 
+        text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors cursor-pointer;
     }
 
 
@@ -273,7 +280,7 @@
         @apply text-sm text-slate-600 mb-6;
     }
 
-    .modal-product-name {
+    .modal-item-name {
         @apply font-semibold text-slate-900;
     }
 

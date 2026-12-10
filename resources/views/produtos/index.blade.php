@@ -19,6 +19,10 @@
                     Olá, <strong>{{ Auth::user()->name }}</strong>
                 </span>
 
+                @if (Auth::user()->is_admin)
+                    <a href="{{ route('usuarios.index') }}" class="btn-user">Usuários</a>
+                @endif
+
                 <!-- Logout no Laravel é sempre via POST com csrf por segurança -->
                 <form action="{{ route('logout') }}" method="POST">
                     @csrf
@@ -109,7 +113,7 @@
                         <div class="modal-box">
                             <h3 class="modal-title">Confirmar Exclusão</h3>
                             <p class="modal-text">
-                                Tem certeza que deseja excluir <strong id="modalProductName" class="modal-product-name"></strong>? 
+                                Tem certeza que deseja excluir <strong id="modalItemName" class="modal-item-name"></strong>? 
                                 <br>Essa ação não poderá ser desfeita.
                             </p>
                             <div class="modal-actions">

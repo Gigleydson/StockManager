@@ -1,9 +1,9 @@
 import './bootstrap';
 
 // Script de controle do Modal de confirmação de exclusão
-window.abrirModal = function (urlExclusao, nomeProduto) {
+window.abrirModal = function (urlExclusao, nomeItem) {
     document.getElementById('deleteForm').action = urlExclusao;
-    document.getElementById('modalProductName').textContent = nomeProduto;
+    document.getElementById('modalItemName').textContent = nomeItem;
     document.getElementById('deleteModal').classList.add('active');
 };
 
