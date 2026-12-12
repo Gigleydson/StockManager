@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Produto;
+use App\Models\Categoria;
 use Illuminate\Http\Request;
 use Symfony\Contracts\Service\Attribute\Required;
 
@@ -12,8 +13,22 @@ class ProdutoController extends Controller
     {
         $busca = $request->input('busca');
 
-        $produtos = Produto::when($busca, function ($query, $busca) {
-            return $query->where('nome' , 'LIKE', "%{$busca}%");
+        $produtos = Produto::with('categoria')
+        -> when($busca, function ($query, $busca) {
+            $buscaNumerica = str_replace(['.', ','], ['', '.'], $busca);
+
+            return $query->where(function ($subQuery) use ($busca, $buscaNumerica) {
+                $subQuery->where('nome', 'LIKE', "%{$busca}%")
+                         ->orWhere('preco', 'LIKE', "%{$buscaNumerica}%")
+                         ->orWhereHas('categoria', function ($catQuery) use ($busca) {
+                            $catQuery->where('nome', 'LIKE', "%{$busca}%");
+                         });
+
+                // Faz a busca dos produtos sem categoria
+                if (stripos('sem categoria', trim($busca)) !== false) {
+                    $subQuery->orWhereNull('categoria_id');
+                }
+            });
         })
         ->orderBy('id', 'desc') // Mostra os mais recentes primeiro
         ->paginate(5)
@@ -28,7 +43,8 @@ class ProdutoController extends Controller
 
     public function create()
     {
-        return view('produtos.create');
+        $categorias = Categoria::orderBy('nome')->get();
+        return view('produtos.create', compact('categorias'));
     }
 
     public function store(Request $request)
@@ -40,9 +56,10 @@ class ProdutoController extends Controller
         }
 
         $dadosValidados = $request->validate([
-            'nome'    => ['required', 'string', 'min:3', 'max:150'],
-            'preco'   => ['required', 'numeric', 'min:0.01'],
-            'estoque' => ['required', 'integer', 'min:0']
+            'categoria_id' => ['nullable', 'exists:categorias,id'],
+            'nome'      => ['required', 'string', 'min:3', 'max:150'],
+            'preco'     => ['required', 'numeric', 'min:0.01'],
+            'estoque'   => ['required', 'integer', 'min:0']
         ],
         [
             'nome.required'    => 'Informe o nome do produto.',
@@ -60,7 +77,8 @@ class ProdutoController extends Controller
 
     public function edit(Produto $produto)
     {
-        return view('produtos.edit', compact('produto'));
+        $categorias = Categoria::orderBy('nome')->get();
+        return view('produtos.edit', compact('produto', 'categorias'));
     }
 
     public function update(Request $request, Produto $produto)
@@ -72,9 +90,10 @@ class ProdutoController extends Controller
         }
 
         $dadosValidados = $request->validate([
-            'nome' => ['required', 'string', 'min:3', 'max:150'],
-            'preco' => ['required', 'numeric', 'min:0.01'],
-            'estoque' => ['required', 'integer', 'min:0'],
+            'categoria_id' => ['nullable', 'exists:categorias,id'],
+            'nome'      => ['required', 'string', 'min:3', 'max:150'],
+            'preco'     => ['required', 'numeric', 'min:0.01'],
+            'estoque'   => ['required', 'integer', 'min:0'],
         ],
         [
             'nome.required' => 'Informe o nome do produto.',

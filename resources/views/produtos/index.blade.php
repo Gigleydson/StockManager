@@ -24,7 +24,7 @@
                 @endif
 
                 <!-- Logout no Laravel é sempre via POST com csrf por segurança -->
-                <form action="{{ route('logout') }}" method="POST">
+                <form action="{{ route('logout') }}" method="POST" class="form-logout">
                     @csrf
                     <button type="submit" class="btn-logout">Sair</button>
                 </form>
@@ -80,6 +80,7 @@
                     <tr>
                         <th>ID</th>
                         <th>Produto</th>
+                        <th>Categoria</th>
                         <th>Preço Unitário</th>
                         <th>Estoque</th>
                         <th class="text-right">Subtotal</th>
@@ -87,13 +88,18 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach ($produtos as $produto)
+                    @forelse ($produtos as $produto)
                         <tr>
                             <td class="text-muted">{{ $produto->id }}</td>
                             <td class="font-bold">{{ $produto->nome }}</td>
+                            <td class="{{ $produto->categoria ? '' : 'text-muted' }}">
+                                {{ $produto->categoria?->nome ?? 'Sem categoria' }}
+                            </td>
                             <td class="text-green">R$ {{ number_format($produto->preco, 2, ',', '.') }}</td>
-                            <td><span class="badge-stock {{ $produto->estoque < 5 ? 'low' : '' }}">
-                                {{ $produto->estoque }} un.</span>
+                            <td>
+                                <span class="badge-stock {{ $produto->estoque < 5 ? 'low' : '' }}">
+                                    {{ $produto->estoque }} un.
+                                </span>
                             </td>
                             <td class="text-right font-bold">
                                 R$ {{ number_format(($produto->preco * $produto->estoque), 2, ',', '.') }}
@@ -106,7 +112,13 @@
                                 </button>
                             </td>
                         </tr>
-                    @endforeach
+                    @empty
+                        <tr>
+                            <td colspan="7" class="table-empty">
+                                Nenhum produto encontrado.
+                            </td>
+                        </tr>
+                    @endforelse
 
                     <!-- Modal de Exclusão -->
                     <div id="deleteModal" class="modal-overlay">

@@ -11,7 +11,7 @@
     <nav class="navbar">
         <div class="navbar-container">
             <div class="brand">Stock<span>Manager</span></div>
-            <span class="badge-env">Ambiente Back-end Laravel</span>
+            <a href="{{ route('produtos.index') }}" class="btn-nav">Voltar para Produtos</a>
         </div>
     </nav>
 
@@ -36,6 +36,18 @@
                 <div class="form-group">
                     <label for="nome">Nome do Produto</label>
                     <input type="text" id="nome" name="nome" value="{{ old('nome') }}" class="form-control" placeholder="Ex: Teclado Mecânico RGB">
+                </div>
+
+                <div class="form-group">
+                    <label for="categoria_id">Categoria</label>
+                    <select id="categoria_id" name="categoria_id" class="form-control">
+                        <option value="">Sem categoria</option>
+                        @foreach ($categorias as $categoria)
+                            <option value="{{ $categoria->id }}" {{ old('categoria_id') == $categoria->id ? 'selected' : '' }}>
+                                {{ $categoria->nome }}
+                            </option>
+                        @endforeach
+                    </select>
                 </div>
 
                 <div class="form-group">
