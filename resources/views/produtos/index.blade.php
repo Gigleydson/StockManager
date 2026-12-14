@@ -38,7 +38,16 @@
                 <h1>Catálogo de Produtos</h1>
                 <p>Visão geral dos itens cadastrados, preços unitários e valoração de estoque.</p>
             </div>
-            <a href="{{ route('produtos.create') }}" class="btn-primary">+ Novo Produto</a>
+
+            <div class="header-actions">
+                <a href="{{ route('produtos.exportar.csv', ['busca' => request('busca')]) }}" class="btn-export">
+                    Exportar CSV
+                </a>
+                <a href="{{ route('produtos.exportar.pdf', ['busca' => request('busca')]) }}" target="_blank" class="btn-pdf">
+                    Exportar PDF
+                </a>
+                <a href="{{ route('produtos.create') }}" class="btn-primary">+ Novo Produto</a>
+            </div>
         </div>
 
         @if (session('sucesso'))

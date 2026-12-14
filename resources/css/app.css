@@ -341,4 +341,20 @@
     .page-link.disabled {
         @apply opacity-40 pointer-events-none bg-slate-50;
     }
+
+    /* Botão de Exportação */
+    .btn-export {
+        @apply w-full sm:w-auto text-center bg-emerald-600 hover:bg-emerald-700 text-white no-underline py-2.5 px-[18px] 
+        rounded-lg text-sm font-semibold transition-colors inline-block cursor-pointer;
+    }
+
+    .header-actions {
+        @apply flex flex-col sm:flex-row gap-2.5 w-full sm:w-auto;
+    }
+
+    .btn-pdf {
+    @apply w-full sm:w-auto text-center bg-rose-600 hover:bg-rose-700 text-white no-underline py-2.5 px-[18px] 
+    rounded-lg text-sm font-semibold transition-colors inline-block cursor-pointer;
+}
+
 }

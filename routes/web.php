@@ -23,6 +23,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/produtos', [ProdutoController::class, 'index'])->name('produtos.index');
     Route::get('/produtos/create', [ProdutoController::class, 'create'])->name('produtos.create');
     Route::post('/produtos', [ProdutoController::class, 'store'])->name('produtos.store');
+    Route::get('/produtos/exportar-csv', [ProdutoController::class, 'exportarCsv'])->name('produtos.exportar.csv');
+    Route::get('/produtos/exportar-pdf', [ProdutoController::class, 'exportarPdf'])->name('produtos.exportar.pdf');
     Route::get('/produtos/{produto}/edit', [ProdutoController::class, 'edit'])->name('produtos.edit');
     Route::put('/produtos/{produto}', [ProdutoController::class, 'update'])->name('produtos.update');
     Route::delete('/produtos/{produto}', [ProdutoController::class, 'destroy'])->name('produtos.destroy');
