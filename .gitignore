@@ -19,6 +19,7 @@
 /storage/*.key
 /storage/pail
 /vendor
+/tests/api.http
 Homestead.json
 Homestead.yaml
 Thumbs.db
