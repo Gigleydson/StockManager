@@ -74,6 +74,13 @@ class UserController extends Controller
             'is_admin.required' => 'Escolha o nível de acesso do usuário'
         ]);
 
+        // Atualiza a senha apenas se uma nova senha foi digitada
+        if ($request->filled('password')) {
+            $dadosValidados['password'] = Hash::make($dadosValidados['password']);
+        } else {
+            unset($dadosValidados['password']);
+        }
+
         $user->update($dadosValidados);
 
         return redirect()->route('usuarios.index')->with('sucesso', 'Usuário atualizado com sucesso!');
@@ -81,6 +88,7 @@ class UserController extends Controller
 
     public function destroy(User $user)
     {
+        // Impede que o administrador exclua a propria conta logada
         if (Auth::id() === $user->id) {
             return back()->with('erro', 'Você não pode excluir seu próprio usuário!');
         }
