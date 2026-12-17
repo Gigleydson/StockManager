@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login — StockManager</title>
+    <title>Login - StockAndo</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="login-page">
 
     <div class="login-card">
         <div class="login-header">
-            <div class="login-brand">Stock<span>Manager</span></div>
+            <div class="login-brand">Stock<span>Ando</span></div>
             <p class="login-subtitle">Acesse o painel de gerenciamento de estoque</p>
         </div>
 
