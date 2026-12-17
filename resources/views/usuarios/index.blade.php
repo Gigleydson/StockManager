@@ -1,16 +1,11 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gerenciar Usuários — StockManager</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
-<body>
+@extends('layouts.app')
 
+@section('title', 'Gerenciar Usuários - StockAndo')
+
+@section('content')
     <nav class="navbar">
         <div class="navbar-container">
-            <div class="brand">Stock<span>Manager</span></div>
+            <div class="brand"><a href="{{ route('produtos.index') }}">Stock<span>Ando</span></a></div>
 
             <div class="navbar-user">
                 <span class="user-greeting">
@@ -19,9 +14,8 @@
 
                 <a href="{{ route('produtos.index') }}" class="btn-user">Produtos</a>
 
-                <form action="{{ route('logout') }}" method="POST">
+                <form action="{{ route('logout') }}" method="POST" class="form-logout">
                     @csrf
-
                     <button type="submit" class="btn-logout">Sair</button>
                 </form>
             </div>
@@ -123,8 +117,5 @@
         <div class="pagination-wrapper">
            {{ $usuarios->onEachSide(0)->links() }}
         </div>
-
     </main>
-
-</body>
-</html>
+@endsection

@@ -1,16 +1,11 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Novo Usuário — StockManager</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
-<body>
+@extends('layouts.app')
 
+@section('title', 'Novo Usuário - StockAndo')
+
+@section('content')
     <nav class="navbar">
         <div class="navbar-container">
-            <div class="brand">Stock<span>Manager</span></div>
+            <div class="brand"><a href="{{ route('produtos.index') }}">Stock<span>Ando</span></a></div>
             <a href="{{ route('usuarios.index') }}" class="btn-nav">Voltar para Usuários</a>
         </div>
     </nav>
@@ -66,6 +61,4 @@
             </form>
         </div>
     </main>
-
-</body>
-</html>
+@endsection

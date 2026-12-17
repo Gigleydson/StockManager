@@ -1,17 +1,11 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Painel de Estoque — StockManager</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-    
-</head>
-<body>
+@extends('layouts.app')
 
+@section('title', 'Painel de Estoque - StockAndo')
+
+@section('content')
     <nav class="navbar">
         <div class="navbar-container">
-            <div class="brand"><a href="{{ route('produtos.index') }}">Stock<span>Manager</span></a></div>
+            <div class="brand"><a href="{{ route('produtos.index') }}">Stock<span>Ando</span></a></div>
             
             <!-- Área Autenticada: só aparece porque a rota está protegida por middleware('auth') -->
             <div class="navbar-user">
@@ -31,7 +25,7 @@
             </div>
         </div>
     </nav>
-
+    
     <main class="container">
         <div class="page-header">
             <div>
@@ -158,6 +152,4 @@
            {{ $produtos->onEachSide(0)->links() }}
         </div>
     </main>
-
-</body>
-</html>
+@endsection
