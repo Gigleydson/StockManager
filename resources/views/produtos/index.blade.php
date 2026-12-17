@@ -93,21 +93,21 @@
                 <tbody>
                     @forelse ($produtos as $produto)
                         <tr>
-                            <td class="text-muted">{{ $produto->id }}</td>
-                            <td class="font-bold">{{ $produto->nome }}</td>
-                            <td class="{{ $produto->categoria ? '' : 'text-muted' }}">
+                            <td data-label="ID" class="text-muted">{{ $produto->id }}</td>
+                            <td data-label="Produto" class="font-bold">{{ $produto->nome }}</td>
+                            <td data-label="Categoria" class="{{ $produto->categoria ? '' : 'text-muted' }}">
                                 {{ $produto->categoria?->nome ?? 'Sem categoria' }}
                             </td>
-                            <td class="text-green">R$ {{ number_format($produto->preco, 2, ',', '.') }}</td>
-                            <td>
+                            <td data-label="Preço Unitário" class="text-green">R$ {{ number_format($produto->preco, 2, ',', '.') }}</td>
+                            <td data-label="Estoque">
                                 <span class="badge-stock {{ $produto->estoque < 5 ? 'low' : '' }}">
                                     {{ $produto->estoque }} un.
                                 </span>
                             </td>
-                            <td class="text-right font-bold">
+                            <td data-label="Subtotal" class="text-right font-bold">
                                 R$ {{ number_format(($produto->preco * $produto->estoque), 2, ',', '.') }}
                             </td>
-                            <td class="actions text-center">
+                            <td data-label="Ações" class="actions text-center">
                                 <a href="{{ route('produtos.edit', $produto) }}"  class="btn-action btn-edit">Editar</a>
                                 <button type="button" class="btn-action btn-delete" 
                                     onclick="abrirModal('{{ route('produtos.destroy', $produto) }}', '{{ $produto->nome }}')">
@@ -122,29 +122,29 @@
                             </td>
                         </tr>
                     @endforelse
-
-                    <!-- Modal de Exclusão -->
-                    <div id="deleteModal" class="modal-overlay">
-                        <div class="modal-box">
-                            <h3 class="modal-title">Confirmar Exclusão</h3>
-                            <p class="modal-text">
-                                Tem certeza que deseja excluir <strong id="modalItemName" class="modal-item-name"></strong>? 
-                                <br>Essa ação não poderá ser desfeita.
-                            </p>
-                            <div class="modal-actions">
-                                <button type="button" onclick="fecharModal()" class="btn-modal-cancel">
-                                    Cancelar
-                                </button>
-                                <form id="deleteForm" action="" method="POST">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="btn-danger">Sim, Excluir</button>
-                                </form>
-                            </div>
-                        </div>
-                    </div>
                 </tbody>
             </table>
+        </div>
+
+        <!-- Modal de Exclusão -->
+        <div id="deleteModal" class="modal-overlay">
+            <div class="modal-box">
+                <h3 class="modal-title">Confirmar Exclusão</h3>
+                <p class="modal-text">
+                    Tem certeza que deseja excluir <strong id="modalItemName" class="modal-item-name"></strong>? 
+                    <br>Essa ação não poderá ser desfeita.
+                </p>
+                <div class="modal-actions">
+                    <button type="button" onclick="fecharModal()" class="btn-modal-cancel">
+                        Cancelar
+                    </button>
+                    <form id="deleteForm" action="" method="POST">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn-danger">Sim, Excluir</button>
+                    </form>
+                </div>
+            </div>
         </div>
 
         <!-- Paginação -->

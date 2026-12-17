@@ -19,19 +19,20 @@
 @layer components {
     /* Tela de Login */
     .login-page {
-        @apply min-h-screen flex items-center justify-center p-4;
+        @apply min-h-dvh bg-white flex flex-col sm:bg-slate-50 sm:items-center sm:justify-center sm:p-4;
     }
 
     .login-card {
-        @apply bg-white w-full max-w-md p-6 sm:p-8 rounded-xl border border-slate-200 shadow-xs;
+        @apply bg-white w-full flex-1 flex flex-col justify-center px-6 py-8 
+        sm:flex-initial sm:max-w-md sm:p-8 sm:rounded-xl sm:border sm:border-slate-200 sm:shadow-xs;
     }
 
     .login-header {
-        @apply text-center mb-6;
+        @apply text-center mb-8 sm:mb-6;
     }
 
     .login-brand {
-        @apply text-2xl font-bold tracking-tight text-slate-900;
+        @apply text-3xl sm:text-2xl font-bold tracking-tight text-slate-900;
     }
 
     .login-brand span {
@@ -39,12 +40,12 @@
     }
 
     .login-subtitle {
-        @apply text-slate-500 text-sm mt-1;
+        @apply text-slate-500 text-sm mt-1.5 sm:mt-1;
     }
 
     .btn-login {
-        @apply w-full text-center bg-indigo-600 hover:bg-indigo-700 text-white py-2.5 px-[18px] 
-        rounded-lg text-sm font-semibold transition-colors cursor-pointer border-none mt-2;
+        @apply w-full text-center bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white py-3.5 sm:py-2.5 px-[18px] 
+        rounded-lg text-base sm:text-sm font-semibold transition-colors cursor-pointer border-none mt-3 sm:mt-2;
     }
 
 
@@ -176,44 +177,87 @@
         no-underline transition-colors inline-flex items-center justify-center;
     }
 
-    /* Tabela Responsiva */
+    
+    /* Tabela Responsiva (Mobile-First Cards -> Desktop Table) */
     .table-card {
-        @apply bg-white rounded-xl border border-slate-200 overflow-x-auto shadow-xs;
+        @apply bg-transparent md:bg-white md:rounded-xl md:border md:border-slate-200 md:overflow-x-auto md:shadow-xs;
     }
 
     .table-card table {
-        @apply w-full border-collapse text-left;
+        @apply w-full border-collapse text-left block md:table;
     }
 
+    /* Cabeçalho oculto no celular, visível a partir de md (768px) */
     .table-card thead {
-        @apply bg-slate-100 border-b border-slate-200;
+        @apply hidden md:table-header-group bg-slate-100 border-b border-slate-200;
     }
 
     .table-card th {
-        @apply py-3.5 px-4 sm:px-5 text-xs uppercase text-slate-600 font-semibold whitespace-nowrap;
+        @apply py-3.5 px-4 lg:px-5 text-xs uppercase text-slate-600 font-semibold whitespace-nowrap;
     }
 
-    .table-card td {
-        @apply py-3.5 sm:py-4 px-4 sm:px-5 text-sm border-b border-slate-100 whitespace-nowrap;
+    /* Lista de cards com espaçamento no celular */
+    .table-card tbody {
+        @apply block space-y-3 md:table-row-group md:space-y-0;
     }
 
-    .table-card tbody tr {
-        @apply hover:bg-slate-50 transition-colors;
+    /* Cada produto vira um card branco no celular */
+    .table-card tbody tr:not(.empty-row) {
+        @apply block bg-white rounded-xl border border-slate-200 p-4 shadow-xs 
+        md:table-row md:rounded-none md:border-0 md:p-0 md:shadow-none md:hover:bg-slate-50 transition-colors;
+    }
+
+    /* Cada coluna vira uma linha interna (Rótulo à esquerda, Valor à direita) */
+    .table-card td:not(.table-empty) {
+        @apply flex items-center justify-between gap-4 py-2 text-sm border-b border-slate-100 last:border-b-0
+        md:table-cell md:py-3.5 lg:py-4 md:px-4 lg:px-5 md:last:border-b md:whitespace-nowrap;
+    }
+
+    /* Rótulo automático no celular lido do data-label */
+    .table-card td:not(.table-empty)::before {
+        content: attr(data-label);
+        @apply text-xs font-semibold uppercase tracking-wide text-slate-400 shrink-0 md:hidden;
+    }
+
+    /* Permite que nomes longos de produtos quebrem linha no celular */
+    .table-card td.cell-title {
+        @apply text-right md:text-left whitespace-normal md:whitespace-nowrap;
+    }
+
+    .table-card td.actions {
+        @apply gap-1.5 pt-3 mt-1 md:pt-3.5 lg:py-4 md:mt-0 md:flex md:justify-center md:items-center md:gap-2;
+    }
+
+    /* Ajuste dos botões de ação no celular */
+    .actions {
+        @apply pt-3 mt-1 md:pt-3.5 lg:py-4 md:mt-0 md:flex md:justify-center md:items-center md:gap-2;
+    }
+
+    .actions::before {
+        @apply mr-auto md:hidden;
+    }
+
+    /* Wrapper interno para alinhar os dois botões lado a lado à direita no celular */
+    .actions a,
+    .actions button {
+        @apply inline-flex;
+    }
+
+    /* Estado vazio (Nenhum produto encontrado) */
+    .table-card tbody tr.empty-row {
+        @apply block bg-white rounded-xl border border-slate-200 md:table-row md:rounded-none md:border-0;
     }
 
     .table-empty {
-        @apply text-center text-slate-400 py-8 italic;
+        @apply block w-full text-center text-slate-400 py-8 italic md:table-cell;
     }
 
-    .actions {
-        @apply flex justify-center items-center gap-2;
-    }
-
-    .text-right { @apply text-right; }
-    .text-center { @apply text-center; }
+    .text-right { @apply md:text-right; }
+    .text-center { @apply md:text-center; }
     .font-bold { @apply font-semibold text-slate-900; }
     .text-muted { @apply text-slate-400 font-mono; }
     .text-green { @apply text-emerald-600 font-semibold; }
+
 
     /* Badges de Estoque */
     .badge-stock {
@@ -249,17 +293,18 @@
     }
 
     .form-group {
-        @apply mb-4 sm:mb-5;
+        @apply mb-4;
     }
 
     .form-group label {
-        @apply block text-sm font-semibold text-slate-700 mb-1.5;
+        @apply block text-sm font-medium text-slate-700 mb-1.5;
     }
 
     .form-control {
-        @apply w-full py-2.5 px-3.5 border border-slate-300 rounded-lg text-base sm:text-[0.95rem]
-        text-slate-900 transition-colors focus:outline-none focus:border-indigo-600 placeholder:text-slate-400;
+        @apply w-full px-3.5 py-3 sm:py-2 text-base sm:text-sm text-slate-900 bg-white border border-slate-300 rounded-lg 
+        focus:outline-none focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-600 transition-colors;
     }
+
 
     .form-actions {
         @apply flex flex-col-reverse sm:flex-row justify-end gap-2.5 sm:gap-3 mt-6 sm:mt-7;

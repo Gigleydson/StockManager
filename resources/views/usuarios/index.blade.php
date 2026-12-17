@@ -64,53 +64,51 @@
                 <tbody>
                     @foreach ($usuarios as $user)
                         <tr>
-                            <td class="text-muted">{{ $user->id }}</td>
-                            <td class="font-bold">{{ $user->name }}</td>
-                            <td>{{ $user->email }}</td>
-                            <td>
+                            <td data-label="ID" class="text-muted">{{ $user->id }}</td>
+                            <td data-label="Nome" class="font-bold">{{ $user->name }}</td>
+                            <td data-label="E-mail">{{ $user->email }}</td>
+                            <td data-label="Perfil">
                                 @if ($user->is_admin)
                                     <span class="badge-stock">Administrador</span>
                                 @else
                                     <span class="badge-stock low">Operador</span>
                                 @endif
                             </td>
-                            <td class="text-center">
-                                <div class="actions">
-                                    <a href="{{ route('usuarios.edit', $user) }}"  class="btn-action btn-edit">Editar</a>
+                            <td data-label="Ações" class="actions text-center">
+                                <a href="{{ route('usuarios.edit', $user) }}"  class="btn-action btn-edit">Editar</a>
                         
-                                    @if (Auth::id() !== $user->id)
-                                        <button type="button" class="btn-action btn-delete" 
-                                            onclick="abrirModal('{{ route('usuarios.destroy', $user) }}', '{{ $user->name }}')">
-                                            Excluir
-                                        </button>
-                                    @endif
-                                </div>
+                                @if (Auth::id() !== $user->id)
+                                    <button type="button" class="btn-action btn-delete" 
+                                        onclick="abrirModal('{{ route('usuarios.destroy', $user) }}', '{{ $user->name }}')">
+                                        Excluir
+                                    </button>
+                                @endif
                             </td>
                         </tr>
                     @endforeach
-
-                    <!-- Modal de Exclusão -->
-                    <div id="deleteModal" class="modal-overlay">
-                        <div class="modal-box">
-                            <h3 class="modal-title">Confirmar Exclusão</h3>
-                            <p class="modal-text">
-                                Tem certeza que deseja excluir <strong id="modalItemName" class="modal-item-name"></strong>? 
-                                <br>Essa ação não poderá ser desfeita.
-                            </p>
-                            <div class="modal-actions">
-                                <button type="button" onclick="fecharModal()" class="btn-modal-cancel">
-                                    Cancelar
-                                </button>
-                                <form id="deleteForm" action="" method="POST">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="btn-danger">Sim, Excluir</button>
-                                </form>
-                            </div>
-                        </div>
-                    </div>
                 </tbody>
             </table>
+        </div>
+
+        <!-- Modal de Exclusão -->
+        <div id="deleteModal" class="modal-overlay">
+            <div class="modal-box">
+                <h3 class="modal-title">Confirmar Exclusão</h3>
+                <p class="modal-text">
+                    Tem certeza que deseja excluir <strong id="modalItemName" class="modal-item-name"></strong>? 
+                    <br>Essa ação não poderá ser desfeita.
+                </p>
+                <div class="modal-actions">
+                    <button type="button" onclick="fecharModal()" class="btn-modal-cancel">
+                        Cancelar
+                    </button>
+                    <form id="deleteForm" action="" method="POST">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn-danger">Sim, Excluir</button>
+                    </form>
+                </div>
+            </div>
         </div>
 
         <!-- Paginação -->
